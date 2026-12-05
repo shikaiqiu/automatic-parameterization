@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "autop"
+version = "0.1.0"
+description = "Automatic parameterization: how every initialization scale and hyperparameter of a JAX training program should scale with a size of the program"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Shikai Qiu"}, {name = "Martin Marek"}, {name = "Zixi Chen"},
+           {name = "Andres Potapczynski"}, {name = "Andrew Gordon Wilson"}]
+requires-python = ">=3.10"
+dependencies = ["jax>=0.6", "numpy", "scipy"]
+
+[project.optional-dependencies]
+# the suite's optimizer cases and the HuggingFace examples
+examples = ["optax", "transformers", "flax"]
+
+[tool.setuptools.packages.find]
+include = ["autop*"]

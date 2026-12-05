@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+outputs/
+wandb/
+experiments/*/predictions.json
+experiments/*/results/
+experiments/*/answers/
+experiments/*/res/
+experiments/*/out/
+experiments/*/jobs*.txt
+experiments/*/*.pdf
+experiments/*/*.png
+experiments/*/*.npz
+experiments/*/runs*.json
+experiments/*/spec_*.json
