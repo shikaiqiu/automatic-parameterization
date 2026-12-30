@@ -1,0 +1,36 @@
+program: main.py
+method: grid
+name: mlp
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - mlp
+  - wandb_mode=online
+  - wandb_tag=signsgd
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:     
+  
+  "seed":
+    value: 0
+
+  "scale":
+    values: [true, false]
+
+  "opt.name":
+    values: [signsgd]
+
+  "model.base_D":
+    values: [128]
+
+  "model.D":
+    values: [128, 256, 512, 1024]
+
+  "opt.lr":
+    values: [0.0001, 0.0003, 0.001, 0.003, 0.01]

@@ -1,0 +1,30 @@
+program: picodo/main.py
+method: grid
+name: mlp
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - picodo/main.py
+  - -cn
+  - mlp
+  - wandb_mode=online
+  - wandb_tag=test
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:     
+  
+  "seed":
+    value: 0
+
+  "scale":
+    value: true
+  
+  "model.D":
+    values: [256, 512, 1024]
+
+  "opt.lr":
+    values: [0.0001, 0.0003, 0.001, 0.003, 0.01]

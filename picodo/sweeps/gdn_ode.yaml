@@ -1,0 +1,72 @@
+program: main.py
+method: grid
+name: gdn_ode
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - default
+  - wandb_mode=online
+<<<<<<< HEAD
+  - wandb_tag=gdn_ode_signal_ar_pow_fixed
+=======
+  - wandb_tag=gdn_particle_damp_sweep
+>>>>>>> 7e41952 (sweeps)
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:
+
+  "arch":
+    value: gated_delta_net
+
+  "ds_path":
+    value: particle
+
+  "particle_rbf_time_scale":
+    values: [0.001]
+
+  "noise_std":
+    values: [0]
+
+  "seed":
+    value: 0
+
+  "scale":
+    values: [true, false]
+
+  "opt.name":
+    value: adam
+
+  "opt.B":
+    value: 64
+
+  "model.input_dim":
+    value: 1
+
+  "model.output_dim":
+    value: 1
+
+  "model.base_S":
+    value: 64
+
+  "model.S":
+    # values: [1024]
+    # values: [64, 128, 256, 512]
+    values: [384]
+
+  "opt.lr":
+    # values: [1e-5, 3e-4, 1e-4, 3e-3, 1e-3, 3e-2, 1e-2]
+    values: [1e-4]
+
+  "model.beta_mult":
+    # values: [3e-4, 1e-3, 3e-3, 1e-2, 3e-2, 1e-1]
+    values: [1e-2]
+
+  "model.decay_mult":
+    values: [1e-2, 3e-2, 1e-1, 3e-1, 1, 3, 10]
+    # values: [1]

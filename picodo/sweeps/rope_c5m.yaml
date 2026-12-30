@@ -1,0 +1,63 @@
+program: main.py
+method: grid
+name: gdn_ode
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - default
+  - wandb_mode=online
+  - wandb_tag=transformer_rope_c5m_seq_sweep
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:
+
+  "arch":
+    values: [transformer]
+  
+  "model.rope":
+    value: true
+
+  "ds_path":
+    value: cifar5m_y
+
+  "seed":
+    value: 0
+
+  "model.input_dim":
+    value: 1
+
+  "model.output_dim":
+    value: 10
+
+  "model.classification":
+    value: true
+
+  "scale":
+    values: [true, false]
+
+  "opt.name":
+    value: adam
+
+  "opt.B":
+    value: 128
+
+  "model.base_S":
+    value: 32
+
+  "model.S":
+    values: [32, 64, 96, 128, 256, 384, 512, 768]
+    # values: [32, 64, 128, 256, 512]
+
+  "opt.lr":
+    values: [-13, -12, -11, -10, -9, -8, -7]
+    # values: [-10]
+  
+  "model.rope_scale_mult":
+    values: [1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1, 1]
+    # values: [1]

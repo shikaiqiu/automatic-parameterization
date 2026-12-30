@@ -1,0 +1,34 @@
+defaults:
+    - default
+    - _self_
+
+num_evals: 1000
+T: null
+step: 24414
+T_eval: 100_000
+ds_path: fourier
+wandb_project: scaling-lib
+wandb_tag: test
+wandb_mode: online
+arch: mlp
+
+model:
+  D: 128
+  base_D: null
+  base_L: 3
+  mlp_expansion: 1
+  L: 3
+  S: 1
+  V: 8
+  dtype: null
+  fsdp_enabled: false
+  
+
+opt:
+  name: adam
+  B: 4096
+  B_tok: null
+  lr: 0.0001
+  eps: 1e-8
+  b1: 0.9
+  b2: 0.95

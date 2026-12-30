@@ -1,0 +1,54 @@
+program: main.py
+method: grid
+name: mlp
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - default
+  - wandb_mode=online
+  - wandb_tag=moe_width_sweep
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:     
+  
+  "seed":
+    value: 0
+
+  "scale":
+    values: [true, false]
+
+  "model.base_D":
+    value: 128
+
+  "model.D":
+    values: [128, 256, 512, 1024, 2048]
+
+  "model.base_L":
+    value: 3
+
+  "model.L":
+    value: 3
+
+  "model.base_k":
+    value: 2
+
+  "model.k":
+    values: [2]
+  
+  "model.base_E":
+    value: 8
+
+  "model.E":
+    values: [8]
+
+  "opt.name":
+    value: adam
+
+  "opt.lr":
+    values: [-12, -11, -10, -9, -8, -7, -6, -5, -4, -3]

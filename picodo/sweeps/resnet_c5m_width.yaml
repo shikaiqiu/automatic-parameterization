@@ -1,0 +1,60 @@
+program: main.py
+method: grid
+name: resnet_c5m
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - default
+  - wandb_mode=online
+  - wandb_tag=resnet_c5m_2d_width_sweep
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:
+
+  "arch":
+    value: resnet
+
+  "ds_path":
+    value: cifar5m_y
+
+  "seed":
+    value: 0
+
+  "model.input_dim":
+    value: 1
+
+  "model.output_dim":
+    value: 10
+
+  "model.classification":
+    value: true
+
+  "scale":
+    values: [true, false]
+
+  "opt.name":
+    value: adam
+
+  "opt.B":
+    value: 128
+
+  "model.base_D":
+    value: 64
+
+  "model.D":
+    values: [64, 128, 256, 512, 1024]
+
+  "model.base_L":
+    value: 3
+
+  "model.L":
+    values: [3]
+
+  "opt.lr":
+    values: [-13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3]

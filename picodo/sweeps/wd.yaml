@@ -1,0 +1,68 @@
+program: main.py
+method: grid
+name: mlp
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - default
+  - wandb_mode=online
+  - wandb_tag=opt_batch_sweep_fix_warmup
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:     
+  
+  "seed":
+    value: 0
+
+  "scale":
+    values: [true, false]
+
+  "T":
+    values: [99876864]
+
+  "opt.warmup_tokens":
+    value: 2097152
+
+  "model.base_D":
+    value: 128
+
+  "model.D":
+    values: [128]
+
+  "model.base_L":
+    value: 3
+
+  "model.L":
+    value: 3
+
+  "opt.b1":
+    value: 0.997
+
+  "opt.b2":
+    value: 0.999
+
+  "opt.base_B":
+    value: 16
+
+  "opt.B":
+    values: [16, 32, 64, 128, 256, 512]
+
+  "opt.name":
+    values: [
+      'adam|lr:1e-3',
+      'muon|lr:0.00125', 
+      'muon_adam|lr:0.000625',
+    ]
+
+  "opt.lr":
+    value: 1
+
+  "opt.weight_decay":
+    # values: [-16, -15, -14, -13, -12, -11, -10]
+    values: [-19, -18, -17]

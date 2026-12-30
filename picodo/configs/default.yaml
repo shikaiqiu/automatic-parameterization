@@ -1,0 +1,100 @@
+defaults:
+  - _self_
+  - override hydra/hydra_logging: disabled
+  - override hydra/job_logging: disabled
+
+scale: false
+T: null  # number of training tokens; if null, use step
+step: 1530  # number of optimizer steps
+T_eval: 1_000_000  # number of validation tokens
+T_eval_seq: null  # if set, evaluate this many validation sequences
+num_evals: 100
+ds_path: open
+noise_std: 0.0
+min_period: null
+particle_rbf_time_scale: 0.125
+particle_damping: 4.0
+kernel_synth_tau: 0.0625
+wandb_project: scaling-lib
+wandb_tag: transformer
+wandb_mode: online
+wandb_service_wait: 30
+wandb_init_retries: 5
+wandb_init_retry_sleep: 10
+arch: transformer
+shuffle: false
+seed: 0
+
+model:
+  base_D: 128
+  base_L: 3
+  base_loops: 1
+  base_S: 128
+  base_E: 1
+  base_k: 1
+  mlp_expansion: 1
+  E: 1
+  k: 1
+  moe_scan_experts: true
+  D: 128
+  dh: 64
+  L: 3
+  loops: 1
+  S: 128
+  V: 96
+  rope: false
+  rope_scale_mult: 1.0
+  residual_mult: 1.0
+  explicit_loop_mult: false
+  loop_mult: 1.0
+  embed_init_std: 0.1
+  init_std_mult: 1.0
+  small_init_mult: 0.01
+  dtype: null
+  fsdp_enabled: false
+  # Optional architecture-specific multipliers. The dense transformer ignores
+  # these; arch overrides use them when relevant.
+  input_dim: null
+  output_dim: 1
+  attn_logits_mult: 1.0
+  causal_mask: true
+  scan_attention: false
+  decay_mult: 1.0
+  beta_mult: 1.0
+  gate_mult: 1.0
+  gdn_rmsnorm: true
+  classification: false
+  classification_pool: mean
+  token_regression: false
+  init_mult: null
+
+opt:
+  name: adam
+  base_B: null
+  B: 512  # sequence batch size; if null, derived from B_tok // model.S
+  B_tok: null  # token batch size; leave null to keep B fixed as S scales
+  lr: 0.0001
+  eps: 1e-8
+  ns_eps: 1e-8
+  matrix_eps: 1e-5
+  b1: 0.9
+  b2: 0.95
+  freq: 1
+  rel_eps: false
+  eigh: true
+  eigh_warmup_steps: 50
+  block_size: 0
+  max_precond_dim: 10000
+  warmup_steps: 1000
+  warmup_tokens: null  # if set, overrides warmup_steps as warmup_tokens // (B * S)
+  schedule: linear
+  decay_frac: 1.0
+  weight_decay: 0.0
+  mup: true
+  lr_global_mult: 1.0
+  b1_mult: 1.0
+  b2_mult: 1.0
+  weight_decay_mult: 1.0
+  lr_mult: null
+  eps_mult: null
+  ns_eps_mult: null

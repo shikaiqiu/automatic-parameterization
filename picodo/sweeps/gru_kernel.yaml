@@ -1,0 +1,66 @@
+program: main.py
+method: grid
+name: gdn_ode
+
+metric: {name: eval_loss, goal: minimize}
+
+command:
+  - ${env}
+  - python
+  - main.py
+  - -cn
+  - default
+  - wandb_mode=online
+  - wandb_tag=grn_kerne_synth_minp
+  - wandb_project=scaling-lib
+  - ${args_no_hyphens}
+
+parameters:
+
+  "arch":
+    value: gru
+
+  "ds_path":
+    value: kernel_synth
+
+  "kernel_synth_tau":
+    values: [0.5]
+
+  "min_period":
+    values: [0.0625, 0.125, 0.25]
+
+  "noise_std":
+    values: [0]
+
+  "seed":
+    value: 0
+
+  "scale":
+    values: [true, false]
+
+  "opt.name":
+    value: adam
+
+  "opt.B":
+    value: 64
+
+  "model.input_dim":
+    value: 1
+
+  "model.output_dim":
+    value: 1
+
+  "model.base_S":
+    value: 32
+
+  "model.S":
+    # values: [1024]
+    values: [32, 64, 128, 256, 512]
+
+  "opt.lr":
+    # values: [1e-5, 3e-4, 1e-4, 3e-3, 1e-3, 3e-2, 1e-2]
+    values: [1e-3]
+
+  "model.gate_mult":
+    # values: [1e-2, 3e-2, 1e-1, 3e-1, 1]
+    values: [1]
